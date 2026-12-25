@@ -1,0 +1,34 @@
+:root{color-scheme:dark;--ink:#101920;--paper:#f6efdb;--accent:#f6a577;--top:calc(52px + env(safe-area-inset-top,0px));--width:832px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);background:var(--ink);font:16px/1.5 system-ui,sans-serif}
+html{scroll-padding-top:var(--top)}
+header{position:sticky;top:0;background:var(--ink);z-index:2;padding-top:env(safe-area-inset-top);border-bottom:1px solid #2e393e}
+.rail,main{max-width:var(--width);margin:auto}
+.rail,.rail a,.tools{display:flex;align-items:center}
+.rail{height:51px;justify-content:space-between;padding:0 6px 0 13px}
+.rail a{color:inherit;text-decoration:none;gap:7px;letter-spacing:-.04em;font-weight:650}
+.tools{gap:1px}
+button,select{cursor:pointer;color:inherit;background:transparent;border:0;border-radius:6px;min-height:44px;font:inherit;min-width:42px}
+button{font-size:30px;line-height:1}
+button:disabled{opacity:.25}
+select{appearance:none;text-align:center;text-align-last:center;font:14px ui-monospace,monospace;min-width:72px;color:var(--accent)}
+option{background:var(--ink)}
+:focus-visible{outline:2px solid var(--accent)}
+.progress{position:absolute;height:2px;background:var(--accent);width:var(--read,0%);bottom:-1px;left:0}
+.intro,footer{text-align:center;padding:clamp(20px,4vw,36px) 12px}
+h1{font:normal clamp(35px,8vw,56px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:5px 0 0}
+.intro span,footer span,figcaption{color:var(--accent);font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.15em}
+#resume{font:500 14px system-ui;color:var(--accent);padding:0 18px;margin-top:14px;border:1px solid #775846}
+figure{margin:0}.sheet{overflow:auto;overscroll-behavior-x:contain;scrollbar-width:thin;background:#202e36}
+.sheet img{display:block;width:100%;height:auto;cursor:zoom-in}
+.sheet.big img{width:190%;cursor:zoom-out}
+figcaption{display:flex;justify-content:center;align-items:center;height:32px;color:#aca897}
+footer{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+footer a{color:var(--paper)}
+footer p:last-child{font-size:13px;color:#b5c3c7;max-width:45ch;margin:26px auto 0}
+.sr{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+@media(max-width:350px){.rail a{font-size:14px;gap:3px}.rail{padding:0 2px}.rail img{width:25px}select{min-width:61px}}
+@media(min-width:900px){.sheet.big img{width:150%}}
+@media(hover:hover){.tools :is(button:enabled,select):hover,#resume:hover{background:#26353e}}
+@page{size:160mm 240mm;margin:0}
+@media print{header,.intro,figcaption,footer{display:none}figure{break-after:page}figure:last-child{break-after:auto}.sheet img,.sheet.big img{width:160mm;height:240mm}}
