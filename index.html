@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101920">
-<meta name="description" content="Kein Rückweg. Der erste Band der X-Chroniken, ein inoffizieller deutscher Fancomic über die Welt von Egosofts X-Reihe.">
+<meta name="description" content="X-Chroniken · Heft 1 · Kein Rückweg. Eine inoffizielle Geschichte zur X-Reihe von Egosoft.">
 <title>Kein Rückweg · X-Chroniken 01</title>
 <link rel="icon" href="tor.svg" type="image/svg+xml">
-<link rel="stylesheet" href="lesen.css">
-<script src="lesen.js" defer></script>
+<link rel="stylesheet" href="lesen.css?v=2">
+<script src="lesen.js?v=2" defer></script>
 </head>
-<body>
+<body data-book="1">
 <header>
  <div class="rail">
-  <a href="#anfang" aria-label="Zum Heftanfang"><img src="tor.svg" width="30" height="30" alt="">X-Chroniken</a>
+  <details><summary><img src="tor.svg" width="30" height="30" alt="">X-Chroniken <span>⌄</span></summary>
+   <nav aria-label="Alle Hefte"><a href="./" aria-current="page"><i>01</i>Kein Rückweg</a><a href="./heft-2/"><i>02</i>Der Preis von Omicron Lyrae</a><a href="./heft-3/"><i>03</i>Die Stimme hinter dem Tor</a><a href="./heft-4/"><i>04</i>Vier Minuten Verspätung</a><a href="./heft-5/"><i>05</i>Funkloch</a><a href="./heft-6/"><i>06</i>Rückruf</a></nav>
+  </details>
   <div class="tools">
    <button id="prev" aria-label="Vorige Seite" disabled>‹</button>
    <label><span class="sr">Zur Seite</span><select id="jump" aria-label="Zur Seite"></select></label>
@@ -24,11 +26,12 @@
 </header>
 <main id="anfang">
  <div class="intro">
-  <span>HEFT 01 &nbsp; / &nbsp; 12 SEITEN</span>
+  <span>HEFT 01 &nbsp; / &nbsp; COMIC</span>
   <h1>Kein Rückweg</h1>
+  <p>X · Beyond the Frontier</p>
   <button id="resume" hidden>Weiterlesen</button>
  </div>
- <section aria-label="Comic">
+  <section aria-label="Comic">
   <figure id="s1"><div class="sheet"><img src="heft-1/01.webp" width="832" height="1248" alt="Seite 1. Gunne lockt die Terraformer ins Sprungtor." fetchpriority="high"></div><figcaption>01</figcaption></figure>
   <figure id="s2"><div class="sheet"><img src="heft-1/02.webp" width="832" height="1248" alt="Seite 2. Varga zählt. Das Tor zerbricht." decoding="async"></div><figcaption>02</figcaption></figure>
   <figure id="s3"><div class="sheet"><img src="heft-1/03.webp" width="832" height="1248" alt="Seite 3. Die Überlebenden beschließen eine neue Zeitrechnung." loading="lazy" decoding="async"></div><figcaption>03</figcaption></figure>
@@ -42,10 +45,12 @@
   <figure id="s11"><div class="sheet"><img src="heft-1/11.webp" width="832" height="1248" alt="Seite 11. Die Flotte greift die Superwaffe der Xenon an." loading="lazy" decoding="async"></div><figcaption>11</figcaption></figure>
   <figure id="s12"><div class="sheet"><img src="heft-1/12.webp" width="832" height="1248" alt="Seite 12. Elena findet Kyle. Gemeinsam gründen sie TerraCorp." loading="lazy" decoding="async"></div><figcaption>12</figcaption></figure>
  </section>
+
  <footer>
   <span>ENDE VON HEFT 01</span>
-  <p><a href="#anfang">Zurück zum Anfang ↑</a></p>
-  <p>Ein inoffizieller Fancomic zur X-Reihe von Egosoft. Frei nach den Spielen erzählt und mit KI illustriert. Keine offizielle Veröffentlichung von Egosoft.</p>
+  <a class="following" href="./heft-2/">Heft 2 · Der Preis von Omicron Lyrae →</a>
+  <p><a href="#anfang">Zum Heftanfang ↑</a></p>
+  <p>Inoffizielle Fanreihe zu den X-Spielen von Egosoft. Frei nach den Spielen erzählt. Mit KI illustriert. Keine offizielle Veröffentlichung von Egosoft.</p>
  </footer>
 </main>
 </body></html>
