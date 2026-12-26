@@ -36,14 +36,16 @@ pages.forEach((_,i) => {
   jump.add(new Option(fmt(i+1)+' / '+pages.length,i));
 });
 document.querySelectorAll('.sheet').forEach(sheet => {
-  const img = sheet.querySelector('img'), frame=sheet.firstElementChild;
+  const img = sheet.querySelector('img');
+  // Der angetippte Bildpunkt bleibt beim Vergrößern unter dem Finger.
   img.addEventListener('click', e => {
     if (window.visualViewport && visualViewport.scale>1.01) return;
-    const rect = frame.getBoundingClientRect();
-    const rx = (e.clientX-rect.left)/rect.width, ry = (e.clientY-rect.top)/rect.height;
+    const before = img.getBoundingClientRect();
+    const rx = (e.clientX-before.left)/before.width, ry = (e.clientY-before.top)/before.height;
     sheet.classList.toggle('big');
-    sheet.scrollLeft = rx*frame.clientWidth-e.clientX+sheet.getBoundingClientRect().left;
-    window.scrollBy(0,frame.getBoundingClientRect().top+ry*frame.clientHeight-e.clientY);
+    const after = img.getBoundingClientRect();
+    sheet.scrollLeft += after.left+rx*after.width-e.clientX;
+    window.scrollBy(0,after.top+ry*after.height-e.clientY);
   });
 });
 let stored='';
@@ -81,6 +83,28 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')go(current+1);
   if(e.key==='ArrowLeft')go(current-1);
 });
+// Umbrochene Sprechblasen auf ihre längste Zeile verengen. Ohne Skript bleiben sie nur etwas weiter.
+let fitted=0;
+function fit(){
+  if(fitted===innerWidth)return;
+  fitted=innerWidth;
+  const lines=Array.from(document.querySelectorAll('.comic p:not(.sound)'));
+  lines.forEach(p=>p.style.width='');
+  const widths=lines.map(p=>{
+    const range=document.createRange(), text=[];
+    const walk=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);
+    while(walk.nextNode()){
+      if(walk.currentNode.parentNode.className==='sr')continue;
+      range.selectNodeContents(walk.currentNode);
+      text.push(...Array.from(range.getClientRects()).filter(r=>r.width>1));
+    }
+    const inset=p.offsetWidth-p.clientWidth+parseFloat(getComputedStyle(p).paddingLeft)*2;
+    return Math.ceil(Math.max(...text.map(r=>r.right))-Math.min(...text.map(r=>r.left))+inset)+1;
+  });
+  lines.forEach((p,i)=>{if(widths[i]<p.offsetWidth)p.style.width=widths[i]+'px'});
+}
+if(document.fonts)document.fonts.ready.then(()=>{fitted=0;fit();refresh()});
+window.addEventListener('resize',fit);
 let queued=false;
 function refresh(){
   if(queued)return;
